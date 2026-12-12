@@ -1,0 +1,8 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# The Export button downloads this file. A copy in this folder stays local.
+teleprompter-scripts.json

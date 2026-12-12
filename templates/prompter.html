@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teleprompter</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v=2">
+</head>
+<body class="prompter-body theme-dark">
+  <div id="stage">
+    <div id="guide" aria-hidden="true"></div>
+    <div id="column">
+      <div id="content">
+        <div id="pad-top"></div>
+        <div id="script"></div>
+        <div id="pad-bottom"></div>
+      </div>
+    </div>
+    <div id="countdown" class="countdown" hidden></div>
+    <div id="end-card" class="end-card" hidden>End of script</div>
+  </div>
+
+  <div id="chrome" class="chrome">
+    <div class="chrome-top">
+      <a class="back" href="/">Edit</a>
+      <p id="script-title" class="script-title">Untitled script</p>
+      <div class="chrome-top-actions">
+        <button type="button" id="help-btn" class="btn tiny ghost" title="Shortcuts">?</button>
+        <button type="button" id="fullscreen-btn" class="btn tiny">Fullscreen</button>
+      </div>
+    </div>
+
+    <div class="chrome-bottom">
+      <button type="button" id="start-btn" class="btn primary">Start</button>
+      <button type="button" id="pause-btn" class="btn" disabled>Pause</button>
+      <button type="button" id="restart-btn" class="btn ghost">Restart</button>
+      <label class="slim">
+        Speed <b id="speed-value">90</b>
+        <input id="speed" type="range" min="20" max="400" step="5" value="90">
+      </label>
+      <label class="slim">
+        Size <b id="font-value">64</b>
+        <input id="font-size" type="range" min="28" max="140" step="2" value="64">
+      </label>
+      <label class="slim">
+        Spacing <b id="line-value">1.45</b>
+        <input id="line-height" type="range" min="1.1" max="2.2" step="0.05" value="1.45">
+      </label>
+      <label class="slim">
+        Width <b id="width-value">72</b>
+        <input id="column-width" type="range" min="40" max="100" step="1" value="72">
+      </label>
+      <label class="slim select">
+        Theme
+        <select id="theme">
+          <option value="dark">White on black</option>
+          <option value="light">Black on white</option>
+        </select>
+      </label>
+      <label class="slim select">
+        Word click
+        <select id="click-action">
+          <option value="resume">Resume</option>
+          <option value="pause">Stay paused</option>
+        </select>
+      </label>
+      <label class="slim check">
+        <input id="mirror" type="checkbox"> Mirror
+      </label>
+      <button type="button" id="hide-btn" class="btn tiny ghost">Hide</button>
+    </div>
+  </div>
+
+  <button type="button" id="reveal-btn" class="reveal" hidden>Show controls</button>
+
+  <div id="help" class="help" hidden>
+    <div class="help-card">
+      <h2>Shortcuts</h2>
+      <ul>
+        <li><kbd>Space</kbd> Pause or resume</li>
+        <li><kbd>Enter</kbd> Start with countdown</li>
+        <li><kbd>Up</kbd> / <kbd>Down</kbd> Speed</li>
+        <li><kbd>[</kbd> / <kbd>]</kbd> Type size</li>
+        <li><kbd>F</kbd> Fullscreen</li>
+        <li><kbd>M</kbd> Mirror</li>
+        <li><kbd>H</kbd> Hide controls</li>
+        <li><kbd>R</kbd> Restart</li>
+        <li><kbd>Esc</kbd> Exit fullscreen, or back to edit</li>
+      </ul>
+      <p>Click a word to jump. The amber line is the reading guide.</p>
+      <button type="button" id="help-close" class="btn">Close</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/store.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/prompter.js') }}?v=2"></script>
+</body>
+</html>

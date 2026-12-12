@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teleprompter — Edit</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="editor-body">
+  <header class="topbar">
+    <div class="brand">
+      <span class="tally" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow">Local prompter</p>
+        <h1>Teleprompter</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="open-prompter" class="btn primary">Open prompter</button>
+    </div>
+  </header>
+
+  <main class="editor-grid">
+    <section class="panel script-panel">
+      <div class="panel-head">
+        <h2>Script</h2>
+        <p id="word-count" class="muted">0 words</p>
+      </div>
+      <label class="field">
+        <span>Name</span>
+        <input id="script-name" type="text" maxlength="80" placeholder="Untitled script" autocomplete="off">
+      </label>
+      <label class="field grow">
+        <span>Text</span>
+        <textarea id="script-text" placeholder="Paste the script here. Blank lines are kept, so you can pace paragraphs."></textarea>
+      </label>
+      <div class="row-actions">
+        <button type="button" id="save-script" class="btn">Save script</button>
+        <button type="button" id="load-sample" class="btn ghost">Load sample</button>
+        <button type="button" id="clear-text" class="btn ghost">Clear</button>
+      </div>
+    </section>
+
+    <aside class="panel library-panel">
+      <div class="panel-head">
+        <h2>Library</h2>
+        <p class="muted">Saved in this browser</p>
+      </div>
+      <ul id="library" class="library"></ul>
+      <div class="row-actions">
+        <button type="button" id="export-library" class="btn ghost">Export</button>
+        <button type="button" id="import-library" class="btn ghost">Import</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </aside>
+
+    <section class="panel settings-panel">
+      <div class="panel-head">
+        <h2>Prompter settings</h2>
+        <p class="muted">Applied when you open the prompter. You can still change them live.</p>
+      </div>
+      <div class="settings-grid">
+        <label class="field">
+          <span>Theme</span>
+          <select id="theme">
+            <option value="dark">White on black</option>
+            <option value="light">Black on white</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Scroll speed <b id="speed-value">90</b> px/s</span>
+          <input id="speed" type="range" min="20" max="400" step="5" value="90">
+        </label>
+        <label class="field">
+          <span>Type size <b id="font-value">64</b> px</span>
+          <input id="font-size" type="range" min="28" max="140" step="2" value="64">
+        </label>
+        <label class="field">
+          <span>Line spacing <b id="line-value">1.45</b></span>
+          <input id="line-height" type="range" min="1.1" max="2.2" step="0.05" value="1.45">
+        </label>
+        <label class="field">
+          <span>Column width <b id="width-value">72</b>%</span>
+          <input id="column-width" type="range" min="40" max="100" step="1" value="72">
+        </label>
+        <label class="field">
+          <span>Countdown</span>
+          <select id="countdown">
+            <option value="0">None</option>
+            <option value="3" selected>3 seconds</option>
+            <option value="5">5 seconds</option>
+            <option value="10">10 seconds</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>After clicking a word</span>
+          <select id="click-action">
+            <option value="resume">Jump and resume</option>
+            <option value="pause">Jump and stay paused</option>
+          </select>
+        </label>
+        <label class="check">
+          <input id="mirror" type="checkbox">
+          <span>Mirror horizontally for a glass teleprompter</span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/store.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+</body>
+</html>
